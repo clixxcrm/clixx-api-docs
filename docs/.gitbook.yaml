@@ -2,3 +2,7 @@ root: ./
 structure:
   readme: README.md
   summary: SUMMARY.md
+
+# Endereço antigo da página (até 04/12/2026) leva para o novo.
+redirects:
+  referencia-da-api/tickets: referencia/atendimentos.md

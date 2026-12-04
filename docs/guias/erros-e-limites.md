@@ -50,7 +50,7 @@ curl_setopt($ch, CURLOPT_USERAGENT, 'MinhaIntegracao/1.0');
 
 Os endpoints `/v1/`, `/form` e `/inscricoes` aceitam até 60 requisições por minuto por IP. Acima disso, a resposta é uma página HTML de desafio em vez de JSON. Espere um pouco antes de tentar de novo.
 
-Para percorrer muitas páginas, espere 1 segundo entre as chamadas. Por exemplo, para baixar todas as conversas em [Listar tickets](../referencia/tickets.md) com `mensagens=1`, que traz 20 tickets por página, 5.000 tickets levam 250 chamadas, uns 5 minutos.
+Para percorrer muitas páginas, espere 1 segundo entre as chamadas. Por exemplo, para baixar todas as conversas em [Listar tickets](../referencia/atendimentos.md) com `mensagens=1`, que traz 20 tickets por página, 5.000 tickets levam 250 chamadas, uns 5 minutos.
 
 {% hint style="info" %}
 Quando a requisição é barrada pelo limite ou pela falta de `User-Agent`, a resposta não é JSON. Confira se o `Content-Type` é `application/json` antes de ler o corpo.

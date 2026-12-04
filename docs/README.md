@@ -24,7 +24,7 @@ Para **enviar mensagens de WhatsApp** a partir do seu sistema, use a [API-Servic
 | [Negócios](referencia/negocios.md) e [propostas](referencia/propostas.md) | Gerenciar oportunidades de cada lead |
 | [Messenger](referencia/messenger.md) | Guardar o estado da conversa de um chatbot |
 | [Relatórios](referencia/relatorios.md) | Ler origens, metas, kanban e negócios |
-| [Atendimentos](referencia/tickets.md) | Listar os tickets e ler as conversas |
+| [Atendimentos](referencia/atendimentos.md) | Listar os tickets e ler as conversas |
 
 ## Primeiros passos
 
@@ -44,6 +44,6 @@ curl https://app.clixx.com.br/api/form \
 | ID do lead | [Listar negócios](referencia/negocios.md), [Listar inscrições](referencia/inscricoes.md) ou [Buscar lead](referencia/leads.md) pelo celular |
 | ID da inscrição | [Listar inscrições](referencia/inscricoes.md) |
 | Hash do formulário | [Listar formulários](referencia/formularios.md) |
-| Número do ticket | [Listar tickets](referencia/tickets.md), ou no Atendimento, onde aparece como **#123** |
+| Número do ticket | [Listar tickets](referencia/atendimentos.md), ou no Atendimento, onde aparece como **#123** |
 
 Veja também [Autenticação](guias/autenticacao.md) e [Erros e limites](guias/erros-e-limites.md).

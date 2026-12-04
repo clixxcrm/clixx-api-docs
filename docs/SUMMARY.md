@@ -16,7 +16,7 @@
 * [Propostas](referencia/propostas.md)
 * [Messenger](referencia/messenger.md)
 * [Relatórios](referencia/relatorios.md)
-* [Atendimentos](referencia/tickets.md)
+* [Atendimentos](referencia/atendimentos.md)
 
 ## API-Service (WhatsApp)
 
