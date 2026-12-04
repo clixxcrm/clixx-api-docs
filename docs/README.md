@@ -24,7 +24,7 @@ Para **enviar mensagens de WhatsApp** a partir do seu sistema, use a [API-Servic
 | [Negócios](referencia/negocios.md) e [propostas](referencia/propostas.md) | Gerenciar oportunidades de cada lead |
 | [Messenger](referencia/messenger.md) | Guardar o estado da conversa de um chatbot |
 | [Relatórios](referencia/relatorios.md) | Ler origens, metas, kanban e negócios |
-| [Tickets](referencia/tickets.md) | Listar os tickets do Atendimento e ler as conversas |
+| [Atendimentos](referencia/tickets.md) | Listar os tickets e ler as conversas |
 
 ## Primeiros passos
 

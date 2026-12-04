@@ -16,7 +16,7 @@ const fontes = [
     destino: path.join('docs', 'referencia'),
     paginas: {
       'Formulários': 'formularios', 'Inscrições': 'inscricoes', 'Leads': 'leads', 'Negócios': 'negocios',
-      'Propostas': 'propostas', 'Messenger': 'messenger', 'Relatórios': 'relatorios', 'Tickets': 'tickets',
+      'Propostas': 'propostas', 'Messenger': 'messenger', 'Relatórios': 'relatorios', 'Atendimentos': 'tickets',
     },
   },
   {

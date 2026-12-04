@@ -23,9 +23,9 @@ tags:
     description: Estado da conversa durante uma inscrição pelo Messenger.
   - name: Relatórios
     description: Dados das telas de relatórios do painel, somente para leitura.
-  - name: Tickets
+  - name: Atendimentos
     description: |
-      Conversas dos tickets do Atendimento, somente para leitura.
+      Tickets do Atendimento e suas conversas, somente para leitura.
 
       O token só abre tickets da empresa dona dele. Um ticket de outra empresa responde `404`, com a mesma mensagem de um ticket que não existe.
 
@@ -979,7 +979,7 @@ paths:
 
   /v1/tickets:
     get:
-      tags: [Tickets]
+      tags: [Atendimentos]
       operationId: listarTickets
       summary: Listar tickets
       description: |
@@ -1048,7 +1048,7 @@ paths:
         schema: { type: integer }
         description: Número do ticket. Aparece em Listar tickets e como **#123** no Atendimento.
     get:
-      tags: [Tickets]
+      tags: [Atendimentos]
       operationId: lerConversaDoTicket
       summary: Ler conversa do ticket
       description: |

@@ -1,6 +1,6 @@
-# Tickets
+# Atendimentos
 
-Conversas dos tickets do Atendimento, somente para leitura.
+Tickets do Atendimento e suas conversas, somente para leitura.
 
 O token só abre tickets da empresa dona dele. Um ticket de outra empresa responde `404`, com a mesma mensagem de um ticket que não existe.
 
