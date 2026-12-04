@@ -977,13 +977,76 @@ paths:
         '404': { $ref: '#/components/responses/NaoEncontrado' }
         '422': { $ref: '#/components/responses/ErroGenerico' }
 
+  /v1/tickets:
+    get:
+      tags: [Tickets]
+      operationId: listarTickets
+      summary: Listar tickets
+      description: |
+        Lista os tickets da empresa, dos mais novos para os mais antigos. Cada ticket vem no formato de Ler conversa do ticket, sem a lista `mensagens`: só o total em `total_mensagens`.
+
+        Com `mensagens=1`, cada ticket já vem com a conversa inteira. Use para baixar todas as conversas em poucas chamadas, até 20 tickets por página. Siga as páginas até `has_more` vir `false`.
+
+        Para buscar só o que mudou desde a última leitura, guarde o maior `atendimento.atualizado_em` recebido e envie em `atualizado_desde` na próxima vez. Esse campo muda a cada mensagem nova, troca de status ou de atendente.
+
+        Vale para tickets de WhatsApp (API Oficial e WhatsApp Lite), Chat do site, Mercado Livre e OLX. Tickets de Instagram Direct e Messenger ainda não aparecem nesta lista.
+      parameters:
+        - { name: status, in: query, schema: { type: string, enum: [pendente, aberto, fechado] } }
+        - { name: canal, in: query, schema: { type: string, enum: [oficial, uazapigo, evolution, evolutiongo, webchat, mercadolivre, olx] } }
+        - { name: lead_id, in: query, schema: { type: integer }, description: Tickets do lead. }
+        - { name: atendente_id, in: query, schema: { type: integer }, description: Tickets do usuário responsável. }
+        - name: atualizado_desde
+          in: query
+          schema: { type: string }
+          description: 'Tickets alterados a partir desta data. Aceita `AAAA-MM-DD`, `AAAA-MM-DD HH:MM:SS` (horário de Brasília) ou ISO 8601 com fuso, como vem em `atendimento.atualizado_em`.'
+        - { name: mensagens, in: query, schema: { type: integer, enum: [1] }, description: Use `1` para trazer as mensagens de cada ticket. }
+        - $ref: '#/components/parameters/Page'
+        - { name: per_page, in: query, schema: { type: integer, minimum: 1, default: 20 }, description: Até 100. Com `mensagens=1`, até 20. }
+      x-exemplos:
+        - titulo: Tickets abertos do WhatsApp Oficial
+          caminho: /v1/tickets?status=aberto&canal=oficial
+        - titulo: Conversas alteradas desde uma data, com as mensagens
+          caminho: /v1/tickets?atualizado_desde=2026-12-01&mensagens=1
+      responses:
+        '200':
+          description: Tickets encontrados.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - type: object
+                    properties:
+                      success: { type: boolean, example: true }
+                      tickets:
+                        type: array
+                        items: { $ref: '#/components/schemas/Ticket' }
+                  - type: object
+                    properties:
+                      total: { type: integer, example: 1 }
+                      page: { type: integer, example: 1 }
+                      per_page: { type: integer, example: 20 }
+                      has_more: { type: boolean, example: false }
+        '401': { $ref: '#/components/responses/NaoAutorizado' }
+        '403':
+          description: Assinatura bloqueada.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+              example: { success: false, error: Assinatura expirada. Renove para continuar usando a API., reason: subscription_expired }
+        '422':
+          description: Filtro inválido.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Erro' }
+              example: { success: false, error: 'status inválido. Use: pendente, aberto, fechado' }
+
   /v1/tickets/{id}/conversa:
     parameters:
       - name: id
         in: path
         required: true
         schema: { type: integer }
-        description: Número do ticket, que aparece como **#123** no Atendimento.
+        description: Número do ticket. Aparece em Listar tickets e como **#123** no Atendimento.
     get:
       tags: [Tickets]
       operationId: lerConversaDoTicket
@@ -1004,6 +1067,8 @@ paths:
         | `lead` | Lead vinculado ao ticket, ou `null` quando não há lead. |
         | `atendimento.status` | `pendente` (aguardando atendente), `aberto` ou `fechado`. |
         | `atendimento.atendente` | Nome do responsável pelo ticket, ou `null`. |
+        | `atendimento.ultima_mensagem_em` | Data da última mensagem, de qualquer lado. |
+        | `atendimento.atualizado_em` | Última alteração do ticket: mensagem nova, troca de status ou de atendente. |
 
         **Remetente de cada mensagem**
 
@@ -1030,69 +1095,37 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                properties:
-                  success: { type: boolean, example: true }
-                  conversa_id: { type: integer, example: 123 }
-                  canal: { type: string, enum: [oficial, uazapigo, evolution, evolutiongo, webchat, mercadolivre, olx], example: oficial }
-                  contato:
-                    type: object
+                allOf:
+                  - type: object
                     properties:
-                      nome: { type: string, example: Maria Souza }
-                      telefone: { type: string, example: '5511988887777' }
-                      email: { type: string, nullable: true, example: maria@exemplo.com }
-                      cidade: { type: string, nullable: true, example: São Paulo }
-                      estado: { type: string, nullable: true, example: SP }
-                  lead:
-                    type: object
-                    nullable: true
+                      success: { type: boolean, example: true }
+                  - $ref: '#/components/schemas/Ticket'
+                  - type: object
                     properties:
-                      id: { type: integer, example: 456 }
-                      etapa_funil: { type: string, nullable: true, example: Negociação }
-                      etiquetas:
+                      total_mensagens: { type: integer, example: 4 }
+                      mensagens:
                         type: array
-                        items: { type: string }
-                        example: [Cliente novo, Plano anual]
-                      valor_estimado: { type: number, nullable: true, example: 1500 }
-                      origem: { type: string, nullable: true, example: facebook }
-                  atendimento:
-                    type: object
-                    properties:
-                      status: { type: string, enum: [pendente, aberto, fechado], example: aberto }
-                      atendente: { type: string, nullable: true, example: Carlos Lima }
-                      aberta_em: { type: string, example: '2026-12-02T09:14:03-03:00' }
-                  total_mensagens: { type: integer, example: 4 }
-                  mensagens:
-                    type: array
-                    items:
-                      type: object
-                      properties:
-                        data: { type: string }
-                        remetente: { type: string, enum: [cliente, atendente, automatico, nota_interna] }
-                        atendente: { type: string, description: Só em mensagens de atendente e notas internas. }
-                        tipo: { type: string }
-                        arquivo: { type: string, description: Só em mensagens com arquivo. }
-                        texto: { type: string }
-                    example:
-                      - data: '2026-12-02T09:14:03-03:00'
-                        remetente: cliente
-                        tipo: text
-                        texto: Olá, quero saber o valor do plano anual.
-                      - data: '2026-12-02T09:14:05-03:00'
-                        remetente: automatico
-                        tipo: text
-                        texto: Oi, Maria! Já vou te passar para um atendente.
-                      - data: '2026-12-02T09:20:41-03:00'
-                        remetente: atendente
-                        atendente: Carlos Lima
-                        tipo: document
-                        arquivo: proposta-plano-anual.pdf
-                        texto: Segue a proposta.
-                      - data: '2026-12-02T09:21:10-03:00'
-                        remetente: nota_interna
-                        atendente: Carlos Lima
-                        tipo: note
-                        texto: Cliente pediu desconto à vista.
+                        items: { $ref: '#/components/schemas/MensagemTicket' }
+                        example:
+                          - data: '2026-12-02T09:14:03-03:00'
+                            remetente: cliente
+                            tipo: text
+                            texto: Olá, quero saber o valor do plano anual.
+                          - data: '2026-12-02T09:14:05-03:00'
+                            remetente: automatico
+                            tipo: text
+                            texto: Oi, Maria! Já vou te passar para um atendente.
+                          - data: '2026-12-02T09:20:41-03:00'
+                            remetente: atendente
+                            atendente: Carlos Lima
+                            tipo: document
+                            arquivo: proposta-plano-anual.pdf
+                            texto: Segue a proposta.
+                          - data: '2026-12-02T09:21:10-03:00'
+                            remetente: nota_interna
+                            atendente: Carlos Lima
+                            tipo: note
+                            texto: Cliente pediu desconto à vista.
         '401': { $ref: '#/components/responses/NaoAutorizado' }
         '403':
           description: Assinatura bloqueada.
@@ -1377,3 +1410,46 @@ components:
       properties:
         qtd: { type: integer, example: 5 }
         valor: { type: number, example: 2500 }
+    Ticket:
+      type: object
+      properties:
+        conversa_id: { type: integer, example: 123 }
+        canal: { type: string, enum: [oficial, uazapigo, evolution, evolutiongo, webchat, mercadolivre, olx], example: oficial }
+        contato:
+          type: object
+          properties:
+            nome: { type: string, example: Maria Souza }
+            telefone: { type: string, example: '5511988887777' }
+            email: { type: string, nullable: true, example: maria@exemplo.com }
+            cidade: { type: string, nullable: true, example: São Paulo }
+            estado: { type: string, nullable: true, example: SP }
+        lead:
+          type: object
+          nullable: true
+          properties:
+            id: { type: integer, example: 456 }
+            etapa_funil: { type: string, nullable: true, example: Negociação }
+            etiquetas:
+              type: array
+              items: { type: string }
+              example: [Cliente novo, Plano anual]
+            valor_estimado: { type: number, nullable: true, example: 1500 }
+            origem: { type: string, nullable: true, example: facebook }
+        atendimento:
+          type: object
+          properties:
+            status: { type: string, enum: [pendente, aberto, fechado], example: aberto }
+            atendente: { type: string, nullable: true, example: Carlos Lima }
+            aberta_em: { type: string, example: '2026-12-02T09:14:03-03:00' }
+            ultima_mensagem_em: { type: string, nullable: true, example: '2026-12-02T09:21:10-03:00' }
+            atualizado_em: { type: string, example: '2026-12-02T09:21:10-03:00' }
+        total_mensagens: { type: integer, example: 4 }
+    MensagemTicket:
+      type: object
+      properties:
+        data: { type: string }
+        remetente: { type: string, enum: [cliente, atendente, automatico, nota_interna] }
+        atendente: { type: string, description: Só em mensagens de atendente e notas internas. }
+        tipo: { type: string }
+        arquivo: { type: string, description: Só em mensagens com arquivo. }
+        texto: { type: string }
