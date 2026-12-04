@@ -21,7 +21,8 @@ Sim. Crie sua conta em [app.clixx.com.br/cadastro](https://app.clixx.com.br/cada
 
 **O que preparar antes de autorizar?**
 
-* Entre no Clixx CRM, **no mesmo navegador**, com um usuário **Administrador**. Depois de autorizar, o Bling devolve você para o Clixx e a conexão é concluída na hora.
+* Entre no Clixx CRM, **no mesmo navegador**, com um usuário **Administrador**. Depois de autorizar, o Bling devolve você para o Clixx: confira a conta do Bling e a empresa e clique em **Conectar Bling**.
+* Se o Clixx pedir login no meio do caminho, entre normalmente: ele leva você de volta ao Bling para autorizar mais uma vez.
 * Para o cliente receber o cupom no WhatsApp, deixe um WhatsApp conectado em **Canais / Sessões** no Clixx.
 * Confira se os contatos no Bling têm o **celular** preenchido: é para ele que a mensagem vai.
 
