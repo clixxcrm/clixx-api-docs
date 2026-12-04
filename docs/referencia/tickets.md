@@ -27,7 +27,7 @@ Vale para tickets de WhatsApp (API Oficial e WhatsApp Lite), Chat do site, Merca
 | `atualizado_desde` | Query | string | Não | Tickets alterados a partir desta data. Aceita `AAAA-MM-DD`, `AAAA-MM-DD HH:MM:SS` (horário de Brasília) ou ISO 8601 com fuso, como vem em `atendimento.atualizado_em`. |
 | `mensagens` | Query | integer | Não | Use `1` para trazer as mensagens de cada ticket. Valores: `1`. |
 | `page` | Query | integer | Não | Padrão: `1`. |
-| `per_page` | Query | integer | Não | Até 100. Com `mensagens=1` Padrão: `20`. |
+| `per_page` | Query | integer | Não | Até 100. Com `mensagens=1`, até 20. Padrão: `20`. |
 
 ### Exemplo
 

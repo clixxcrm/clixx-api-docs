@@ -1001,7 +1001,7 @@ paths:
           description: 'Tickets alterados a partir desta data. Aceita `AAAA-MM-DD`, `AAAA-MM-DD HH:MM:SS` (horário de Brasília) ou ISO 8601 com fuso, como vem em `atendimento.atualizado_em`.'
         - { name: mensagens, in: query, schema: { type: integer, enum: [1] }, description: Use `1` para trazer as mensagens de cada ticket. }
         - $ref: '#/components/parameters/Page'
-        - { name: per_page, in: query, schema: { type: integer, minimum: 1, default: 20 }, description: Até 100. Com `mensagens=1`, até 20. }
+        - { name: per_page, in: query, schema: { type: integer, minimum: 1, default: 20 }, description: 'Até 100. Com `mensagens=1`, até 20.' }
       x-exemplos:
         - titulo: Tickets abertos do WhatsApp Oficial
           caminho: /v1/tickets?status=aberto&canal=oficial
